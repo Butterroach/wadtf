@@ -1,6 +1,6 @@
 [project]
 name = "wadtf"
-version = "1.0.0.post2"
+version = "1.0.1"
 description = "Easy-to-use library to safely read, create, modify, and write WAD files"
 readme = "README.md"
 authors = [
@@ -19,6 +19,8 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
     "Intended Audience :: Developers",
+    "Typing :: Typed",
+    "Topic :: Software Development :: Libraries :: Python Modules"
     "Operating System :: OS Independent",
 ]
 

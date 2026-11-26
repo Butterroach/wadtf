@@ -7,7 +7,7 @@ import struct
 from collections.abc import Iterable, Iterator
 from copy import deepcopy
 from types import TracebackType
-from typing import TYPE_CHECKING, Literal, Self, SupportsIndex, cast, overload
+from typing import TYPE_CHECKING, Literal, Self, SupportsIndex, cast, overload, Any
 
 from ._errors import *
 from ._helpers import *
@@ -370,7 +370,7 @@ class WAD:
         if self.__closed:
             raise ClosedWAD("Attempted to operate on a closed WAD")
         if isinstance(file, (str, bytes, os.PathLike)):
-            with open(file, "wb") as f:  # ty: ignore[no-matching-overload]  # ty is just stupid
+            with open(file, "wb") as f:
                 f.write(self.serialize(big_endian=big_endian, magic=magic))
         else:
             file.write(self.serialize(big_endian=big_endian, magic=magic))
@@ -405,20 +405,15 @@ class WAD:
             raise ClosedWAD("Attempted to operate on a closed WAD")
         return self  # lol
 
-    def __exit__(
-        self,
-        exc_type: type[BaseException] | None,
-        exc_val: BaseException | None,
-        exc_tb: TracebackType | None,
-    ) -> Literal[False]:
+    def __exit__(self, *_: Any) -> Literal[False]:
         # cleanup!!! yay!!!
         self.close()
         return False
 
     @overload
-    def __getitem__(self, index: SupportsIndex) -> Lump: ...
+    def __getitem__(self, key: SupportsIndex) -> Lump: ...
     @overload
-    def __getitem__(self, index: slice_index) -> list[Lump]: ...
+    def __getitem__(self, key: slice_index) -> list[Lump]: ...
     def __getitem__(self, key: SupportsIndex | slice_index) -> Lump | list[Lump]:
         if not isinstance(key, (SupportsIndex, slice_index)):  # type: ignore  # ty: ignore[unused-ignore-comment]
             raise TypeError(
