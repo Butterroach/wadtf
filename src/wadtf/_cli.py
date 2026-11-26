@@ -556,4 +556,5 @@ def main() -> None:
     args.func(args)
 
 
-# packaging entry point calls main()
+if __name__ == "__main__":
+    main()
