@@ -73,3 +73,8 @@ class Lump:
         if not isinstance(other, Lump):
             return NotImplemented
         return self.name >= other.name
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Lump):
+            return NotImplemented
+        return self.name == other.name and self.contents == other.contents
