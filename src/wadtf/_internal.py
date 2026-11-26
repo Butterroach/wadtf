@@ -280,13 +280,14 @@ class WAD:
         return None
 
     def serialize(
-        self, *, big_endian: bool = False, magic: bytes | bytearray | None = None
+        self, *, big_endian: bool = False, magic: bytes | bytearray | None = None, watermark: bytes | bytearray | None = None,
     ) -> bytes:
         """Serialize the WAD object and return the data.
 
         Args:
             big_endian: An optional bool that specifies whether to use big endian, defaults to False. Keep it False unless you know why you want this
             magic: An optional bytes or bytearray that specifies the 4-byte identification string at the start of the file and ignores the WAD type, defaults to None.
+            watermark: An optional bytes or bytearray that is inserted right after the header to serve as a sort of watermark, does not affect deserialization in any way. Defaults to None.
 
         Returns:
             The serialized binary data as a bytes object.
@@ -294,7 +295,7 @@ class WAD:
         Raises:
             UnserializableType: If the WAD type is unserializable and magic was not provided.
             ValueError: If magic is not 4 bytes.
-            TypeError: If magic is not bytes or bytearray.
+            TypeError: If magic or watermark is not bytes or bytearray.
             InvalidLumpError: If there's something wrong with a lump"""
 
         if self.__closed:
@@ -303,6 +304,11 @@ class WAD:
         if magic is not None and not isinstance(magic, (bytes, bytearray)):
             raise TypeError(
                 f"Expected magic to be bytes or bytearray but got '{type(magic)}'"
+            )
+
+        if watermark is not None and not isinstance(watermark, (bytes, bytearray)):
+            raise TypeError(
+                f"Expected watermark to be bytes or bytearray but got '{type(watermark)}'"
             )
 
         if magic is not None and len(magic) != 4:
@@ -327,11 +333,14 @@ class WAD:
 
         all_lump_data: bytes = b"".join([lump.contents for lump in self.lumps])
 
-        data += safe_si32_pack(big_endian, len(all_lump_data) + 12)
+        data += safe_si32_pack(big_endian, len(all_lump_data) + 12 + len(watermark or b""))
+
+        if watermark is not None:
+            data += watermark
 
         data += all_lump_data
 
-        current_pos = 12
+        current_pos = 12 + len(watermark or b"")
 
         for i, lump in enumerate(self.lumps):
             data += safe_si32_pack(big_endian, current_pos)
@@ -353,27 +362,32 @@ class WAD:
         *,
         big_endian: bool = False,
         magic: bytes | None = None,
+        watermark: bytes | bytearray | None = None
     ) -> None:
         """Serializes and writes in one go.
 
         Args:
-            file_or_path: Either a writeable binary IO object, or a string or bytes (file path), or a path-like object.
+            file: Either a writeable binary IO object, or a string or bytes (file path), or a path-like object.
             big_endian: An optional bool that specifies whether to use big endian, defaults to False. Keep it False unless you know why you want this
             magic: An optional bytes that specifies the 4-byte identification string at the start of the file and ignores the WAD type, defaults to None.
+            watermark: An optional bytes or bytearray that is inserted right after the header to serve as a sort of watermark, does not affect deserialization in any way. Defaults to None.
 
         Returns:
             None.
 
         Raises:
             UnserializableType: If the WAD type is unserializable and magic was not provided.
-            ValueError: If magic is not 4 bytes."""
+            ValueError: If magic is not 4 bytes.
+            TypeError: If magic or watermark is not bytes or bytearray.
+            InvalidLumpError: If there's something wrong with a lump"""
         if self.__closed:
             raise ClosedWAD("Attempted to operate on a closed WAD")
+        serialized: bytes = self.serialize(big_endian=big_endian, magic=magic, watermark=watermark)
         if isinstance(file, (str, bytes, os.PathLike)):
             with open(file, "wb") as f:
-                f.write(self.serialize(big_endian=big_endian, magic=magic))
+                f.write(serialized)
         else:
-            file.write(self.serialize(big_endian=big_endian, magic=magic))
+            file.write(serialized)
 
     def close(self) -> None:
         """Closes the WAD. Frees up memory. Be VERY careful not to operate on a closed WAD!"""

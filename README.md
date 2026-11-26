@@ -112,7 +112,7 @@ Most functions also have useful docstrings, and you can check out `src/wadtf/_cl
 
 ## CLI
 
-`wadtf` comes with a basic CLI meant as a demo for wadtf's capabilities while also hopefully being useful.
+`wadtf` comes with a basic CLI meant as a demo for `wadtf`'s capabilities while also hopefully being useful.
 
 Install `wadtf` then just run `wadtf --help`. Should be self-explanatory enough.
 
