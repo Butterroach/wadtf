@@ -27,7 +27,7 @@ class WADType(Enum):
     PWAD = auto()
     UNKNOWN = auto()
     """This value is used if the wad has an invalid identification value and dont_check_magic was used to ignore it.
-A WAD object with this type can NOT be saved, you must set its type first."""
+A WAD object with this type can NOT be serialized, you must set its type first or pass magic."""
 
 
 class LumpType(Enum):
