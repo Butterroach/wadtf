@@ -397,6 +397,11 @@ class WAD:
         del self.lumps
         del self.wad_type
 
+    def __repr__(self) -> str:
+        if self.__closed:
+            raise ClosedWAD("Attempted to operate on a closed WAD")
+        return f"WAD(wad_type={self.wad_type.name}, lumps=<{len(self)}>)"
+
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, WAD):
             return NotImplemented

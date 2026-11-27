@@ -54,6 +54,9 @@ class Lump:
     """This isn't needed when serializing and is really only helpful when reading a WAD. You can just keep this as the default if you're creating lumps."""
     contents: bytes | bytearray
 
+    def __repr__(self) -> str:
+        return f"Lump(name={repr(self.name)}, lump_type={self.lump_type.name}, contents=...)"
+
     def __lt__(self, other: "Lump") -> bool:
         if not isinstance(other, Lump):
             return NotImplemented
