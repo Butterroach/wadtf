@@ -239,7 +239,7 @@ class WAD:
             s_name = name.decode(errors="strict").casefold()
         else:
             s_name = name.casefold()
-        matches = []
+        matches: list[int] = []
         for i, lump in enumerate(self.lumps):
             try:
                 if lump.name.decode(errors="strict").casefold() == s_name:
@@ -340,7 +340,7 @@ class WAD:
 
         data += all_lump_data
 
-        current_pos = 12 + len(watermark or b"")
+        current_pos: int = 12 + len(watermark or b"")
 
         for i, lump in enumerate(self.lumps):
             data += safe_si32_pack(big_endian, current_pos)
