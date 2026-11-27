@@ -124,6 +124,10 @@ I hate Python 3.11 so much
 
 7 days (started on 2026-11-17, finished on 2026-11-24).
 
+## Why can you set endianness? The WAD format only uses single-byte numbers which does not change with endianness.
+
+Brain fart. I know. I'm kinda stupid. Can't remove that from the API now that I've already released 1.0.0.
+
 ## License
 
 Copyright (c) 2026 Butterroach
