@@ -128,6 +128,74 @@ I hate Python 3.11 so much
 
 Brain fart. I know. I'm kinda stupid. Can't remove that from the API now that I've already released 1.0.0.
 
+## How should I stylize `wadtf`?
+
+All lowercase (even at the start of a sentence), matching the weight and style of the surrounding text, and if possible, use a monospace font.
+
+### Please do
+
+Markdown example 1:
+
+```markdown
+`wadtf` is a great library.
+```
+
+Markdown example 2:
+
+```markdown
+# The `wadtf` library
+```
+
+Markdown example 3:
+
+```markdown
+**`wadtf` is a Python library.**
+```
+
+Markdown example 4:
+
+```markdown
+*`wadtf` can serialize and deserialize WADs.*
+```
+
+HTML example 1:
+
+```html
+<p><code>wadtf</code> is a great library.</p>
+```
+
+HTML example 2:
+
+```html
+<h1>The <code>wadtf</code> library</h1>
+```
+
+HTML example 3:
+
+```html
+<p><b><code>wadtf</code> is a great library.</b></p>
+```
+
+HTML example 4:
+
+```html
+<p><i>`wadtf` can serialize and deserialize WADs.</i></p>
+```
+
+### Please don't
+
+Markdown example:
+
+```markdown
+**WADTF** is a great library.
+```
+
+HTML example:
+
+```html
+<p><b><code>wadtf</code></b> is a great library.</p>
+```
+
 ## License
 
 Copyright (c) 2026 Butterroach
