@@ -1,8 +1,8 @@
-# wadtf security policy
+# `wadtf` security policy
 
 ## Version support
 
-Only the latest versions of the following major releases of wadtf are supported:
+Only the latest versions of the following major releases of `wadtf` are supported:
 
 - 1.x.x (current)
 
