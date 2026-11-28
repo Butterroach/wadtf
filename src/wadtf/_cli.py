@@ -528,7 +528,9 @@ search_parser.add_argument(
 )
 search_parser.set_defaults(func=handle_search)
 
-equal_parser = subparsers.add_parser("equal", help="Check if two WADs are equal. Exit with 0 if equal, otherwise 1.")
+equal_parser = subparsers.add_parser(
+    "equal", help="Check if two WADs are equal. Exit with 0 if equal, otherwise 1."
+)
 equal_parser.add_argument("path1", help="Path to first WAD file", type=existing_file)
 equal_parser.add_argument("path2", help="Path to second WAD file", type=existing_file)
 equal_parser.add_argument(

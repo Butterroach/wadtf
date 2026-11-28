@@ -174,25 +174,24 @@ class WAD:
                 contents = safe_read(stream, read_large_files, size)
             lump_type: LumpType = LumpType.NONE
             s_name: str
-            if size == 0:
-                try:
-                    s_name = name.rstrip(b"\x00").decode(errors="strict").upper()
-                    if s_name in (
-                        "F_START",
-                        "FF_START",
-                        "S_START",
-                        "SS_START",
-                        "F_END",
-                        "FF_END",
-                        "S_END",
-                        "SS_END",
-                        "ENDMAP",
-                    ) or re.fullmatch(r"E[0-9]M[0-9]|MAP[0-9]{2}", s_name):
-                        last_marker = name
-                        lump_type = LumpType.MARKER
-                except UnicodeDecodeError:
-                    lump_type = LumpType.NONE
-            else:
+            try:
+                s_name = name.rstrip(b"\x00").decode(errors="strict").upper()
+                if s_name in (
+                    "F_START",
+                    "FF_START",
+                    "S_START",
+                    "SS_START",
+                    "F_END",
+                    "FF_END",
+                    "S_END",
+                    "SS_END",
+                    "ENDMAP",
+                ) or re.fullmatch(r"E[0-9]M[0-9]|MAP[0-9]{2}", s_name):
+                    last_marker = name
+                    lump_type = LumpType.MARKER
+            except UnicodeDecodeError:
+                lump_type = LumpType.NONE
+            if lump_type == LumpType.NONE:
                 try:
                     s_name = name.rstrip(b"\x00").decode(errors="strict").upper()
                     s_last_marker: str = (
@@ -280,7 +279,11 @@ class WAD:
         return None
 
     def serialize(
-        self, *, big_endian: bool = False, magic: bytes | bytearray | None = None, watermark: bytes | bytearray | None = None,
+        self,
+        *,
+        big_endian: bool = False,
+        magic: bytes | bytearray | None = None,
+        watermark: bytes | bytearray | None = None,
     ) -> bytes:
         """Serialize the WAD object and return the data.
 
@@ -333,7 +336,9 @@ class WAD:
 
         all_lump_data: bytes = b"".join([lump.contents for lump in self.lumps])
 
-        data += safe_si32_pack(big_endian, len(all_lump_data) + 12 + len(watermark or b""))
+        data += safe_si32_pack(
+            big_endian, len(all_lump_data) + 12 + len(watermark or b"")
+        )
 
         if watermark is not None:
             data += watermark
@@ -362,7 +367,7 @@ class WAD:
         *,
         big_endian: bool = False,
         magic: bytes | None = None,
-        watermark: bytes | bytearray | None = None
+        watermark: bytes | bytearray | None = None,
     ) -> None:
         """Serializes and writes in one go.
 
@@ -382,7 +387,9 @@ class WAD:
             InvalidLumpError: If there's something wrong with a lump"""
         if self.__closed:
             raise ClosedWAD("Attempted to operate on a closed WAD")
-        serialized: bytes = self.serialize(big_endian=big_endian, magic=magic, watermark=watermark)
+        serialized: bytes = self.serialize(
+            big_endian=big_endian, magic=magic, watermark=watermark
+        )
         if isinstance(file, (str, bytes, os.PathLike)):
             with open(file, "wb") as f:
                 f.write(serialized)
