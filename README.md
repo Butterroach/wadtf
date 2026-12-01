@@ -27,7 +27,7 @@
 - Parse maps, images, and sounds (not planned and likely will never be implemented)
 - Parse WAD2 and WAD3 (not planned, might consider it)
 - Compress/optimize WADs (considering it)
-- Attempt to recover data from corrupted files (soon)
+- Attempt to recover data from corrupted files (not planned)
 
 ## What's a WAD file?
 
