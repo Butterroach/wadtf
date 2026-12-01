@@ -584,7 +584,7 @@ def open_wad(
         read_large_files: A bool that specifies whether to disable the 2GiB safety check, defaults to False. Keep it False unless you have special reasons
 
     Returns:
-        None.
+        A new WAD object.
 
     Raises:
         InvalidHeaderError: If there is something wrong with the header.
