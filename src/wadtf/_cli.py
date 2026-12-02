@@ -125,7 +125,7 @@ def handle_json(args: argparse.Namespace) -> None:
     out: bytes
     if args.reverse:
         try:
-            with open(path, "r") as f:
+            with open(path, "r", encoding="utf-8") as f:
                 try:
                     data: dict[str, object] = cast(dict[str, object], json.load(f))
                 except (json.JSONDecodeError, UnicodeDecodeError) as e:
