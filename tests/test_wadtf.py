@@ -4,9 +4,10 @@
 """Unit tests for wadtf. Inherently can NOT test engine compatibility! Still need a real machine for that one."""
 
 import unittest
-import wadtf
 from io import BytesIO
 from pathlib import Path
+
+import wadtf
 
 
 class TestWadtf(unittest.TestCase):

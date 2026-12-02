@@ -6,8 +6,7 @@ import re  # tragedy
 import struct
 from collections.abc import Iterable, Iterator
 from copy import deepcopy
-from types import TracebackType
-from typing import TYPE_CHECKING, Literal, Self, SupportsIndex, cast, overload, Any
+from typing import TYPE_CHECKING, Literal, Self, SupportsIndex, cast, overload
 
 from ._errors import *
 from ._helpers import *
@@ -431,7 +430,7 @@ class WAD:
             raise ClosedWAD("Attempted to operate on a closed WAD")
         return self  # lol
 
-    def __exit__(self, *_: Any) -> Literal[False]:
+    def __exit__(self, *_: object) -> Literal[False]:
         # cleanup!!! yay!!!
         self.close()
         return False

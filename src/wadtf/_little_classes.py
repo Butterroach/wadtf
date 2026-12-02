@@ -55,7 +55,9 @@ class Lump:
     contents: bytes | bytearray
 
     def __repr__(self) -> str:
-        return f"Lump(name={repr(self.name)}, lump_type={self.lump_type.name}, contents=...)"
+        return (
+            f"Lump(name={self.name!r}, lump_type={self.lump_type.name}, contents=...)"
+        )
 
     def __lt__(self, other: "Lump") -> bool:
         if not isinstance(other, Lump):
