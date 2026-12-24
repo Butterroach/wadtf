@@ -261,7 +261,7 @@ class WAD:
         return None
 
     def greedy_case_match_name(self, name: str | bytes) -> int | None:
-        """Like greedy_case_match_name() but returns the first match immediately. Returns None if nothing is found."""
+        """Like case_match_name() but returns the first match immediately. Returns None if nothing is found."""
         if self.__closed:
             raise ClosedWAD("Attempted to operate on a closed WAD")
         s_name: str
@@ -538,7 +538,7 @@ class WAD:
             raise TypeError(f"Expected WAD, got {type(iterable)}")
         if self.__closed or iterable.__closed:
             raise ClosedWAD("Attempted to operate on a closed WAD")
-        self.lumps.extend(iterable.lumps)
+        self.lumps.extend(deepcopy(iterable.lumps))
 
     def insert(self, index: SupportsIndex, object: Lump) -> None:
         """Insert lump before index"""
